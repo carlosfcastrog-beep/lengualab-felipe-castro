@@ -1,0 +1,183 @@
+<link href="https://cdn.jsdelivr.net/npm/@n8n/chat/dist/style.css" rel="stylesheet" />
+<script type="module">
+	import { createChat } from 'https://cdn.jsdelivr.net/npm/@n8n/chat/dist/chat.bundle.es.js';
+
+	createChat({
+		webhookUrl: 'https://felipec222.app.n8n.cloud/webhook/f5c34fcf-86d8-4c5b-9690-e0a63bc1f35b/chat'
+	});
+</script>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>LinguaLab - Plataforma Interactiva</title>
+
+  <style>
+    /* ----------- TEMA NEGRO + DORADO + TORNASOL ----------- */
+    body {
+      font-family: system-ui;
+      background: linear-gradient(135deg, #0a0a0a, #1a1a1a, #000000);
+      color: #f2d283;
+      padding: 20px;
+      text-align: center;
+    }
+
+    h1 {
+      color: #d4af37;
+      text-shadow: 0 0 10px rgba(212, 175, 55, 0.7);
+      font-size: 2.2rem;
+    }
+
+    .modulo {
+      border: 1px solid #d4af37;
+      background: rgba(20, 20, 20, 0.9);
+      border-radius: 12px;
+      padding: 15px;
+      margin: 15px;
+      display: inline-block;
+      width: 260px;
+      vertical-align: top;
+      box-shadow: 0 0 15px rgba(212, 175, 55, 0.25);
+      backdrop-filter: blur(3px);
+      transition: transform 0.2s;
+    }
+
+    .modulo:hover {
+      transform: scale(1.04);
+    }
+
+    .modulo h3 {
+      color: #f2d283;
+      font-size: 1.3rem;
+    }
+
+    .modulo button {
+      background: linear-gradient(90deg, #d4af37, #f7e589, #d4af37);
+      border: none;
+      color: #000;
+      padding: 10px;
+      margin-top: 8px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: 0.2s;
+      font-weight: bold;
+      background-size: 200% 200%;
+      animation: shine 3s linear infinite;
+    }
+
+    @keyframes shine {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .modulo button:hover {
+      opacity: 0.8;
+    }
+
+    .panel {
+      margin-top: 40px;
+      padding: 20px;
+      background: rgba(20, 20, 20, 0.85);
+      border-radius: 12px;
+      border: 1px solid #d4af37;
+      width: 60%;
+      display: inline-block;
+      text-align: left;
+      color: #f2d283;
+      box-shadow: 0 0 20px rgba(212,175,55,0.35);
+    }
+
+    .panel strong {
+      color: #d4af37;
+    }
+  </style>
+</head>
+<body>
+
+<h1>LinguaLab 🌐 - Plataforma de Automatización y Lenguaje</h1>
+
+<div class="panel" style="margin-top:20px; text-align:left; width:70%;">
+  <h2>📘 ¿Qué es LinguaLab?</h2>
+  <p>LinguaLab es una plataforma educativa diseñada para que los estudiantes comprendan el funcionamiento de sistemas automatizados aplicados al lenguaje y la comunicación. Permite explorar actores, flujos de información, formularios y niveles de automatización, integrando teoría con práctica real.</p>
+
+  <h2>✨ Beneficios de LinguaLab</h2>
+  <ul>
+    <li>Comprensión clara de cómo funcionan los sistemas automáticos y manuales.</li>
+    <li>Aprendizaje práctico mediante interacción con módulos reales.</li>
+    <li>Identificación de actores clave en procesos de automatización.</li>
+    <li>Facilidad para visualizar entradas, procesos y salidas del sistema.</li>
+    <li>Experiencia moderna, visual y dinámica gracias a una interfaz interactiva.</li>
+  </ul>
+</div>
+<p>Explora los módulos del sistema para comprender actores, flujos y niveles de automatización.</p>
+
+<div id="modulos"></div>
+
+<div class="panel">
+  <h2>📌 Información del Módulo Seleccionado</h2>
+  <p id="detalle">Selecciona un módulo para ver su información.</p>
+</div>
+
+<script>
+  const modulos = [
+    {
+      id: 1,
+      nombre: "Actores del Sistema",
+      descripcion: "Identifica los actores: usuarios internacionales, soporte humano y sistema automático.",
+    },
+    {
+      id: 2,
+      nombre: "Flujos de Información",
+      descripcion: "Define entradas, procesamiento interno y salidas generadas por LinguaLab.",
+    },
+    {
+      id: 3,
+      nombre: "Componentes del Sistema",
+      descripcion: "Reconoce formularios, interfaz web, agentes automáticos y sus funciones.",
+    },
+    {
+      id: 4,
+      nombre: "Automatización",
+      descripcion: "Diferencia entre automatización manual, parcial y completamente automática.",
+    }
+  ];
+
+  const contenedor = document.getElementById("modulos");
+  const detalle = document.getElementById("detalle");
+
+  function mostrarModulos() {
+    modulos.forEach(m => {
+      const div = document.createElement("div");
+      div.className = "modulo";
+      div.innerHTML = `
+        <h3>${m.nombre}</h3>
+        <button onclick="mostrarDetalle(${m.id})">Ver Detalles</button>
+      `;
+      contenedor.appendChild(div);
+    });
+  }
+
+  function mostrarDetalle(id) {
+    const modulo = modulos.find(m => m.id === id);
+    detalle.innerHTML = `<strong>${modulo.nombre}</strong>: ${modulo.descripcion}`;
+  }
+
+  mostrarModulos();
+</script>
+
+
+<button id="btn-form" style="background:linear-gradient(90deg,#d4af37,#f7e589,#d4af37);padding:12px 20px;border:none;border-radius:8px;font-weight:bold;cursor:pointer;margin-top:30px;animation:shine 3s linear infinite;">📄 Registrarme</button>
+
+<div id="formulario" style="display:none;margin-top:25px;">
+<iframe src="https://docs.google.com/forms/d/e/1FAIpQLSdLngnJED1nMieuxLox3OfNPED5_TX3FlHJvhs9EB3l1wNA8g/viewform?embedded=true" width="640" height="824" frameborder="0" marginheight="0" marginwidth="0">Cargando…</iframe>
+</div>
+
+<script>
+document.getElementById("btn-form").addEventListener("click",()=>{
+  const form = document.getElementById("formulario");
+  form.style.display = form.style.display === "none" ? "block" : "none";
+});
+</script>
+</body>
+</html>
